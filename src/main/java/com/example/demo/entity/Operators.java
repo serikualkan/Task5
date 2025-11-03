@@ -1,13 +1,16 @@
 package com.example.demo.entity;
 
 import jakarta.persistence.*;
-import lombok.Data;
+import lombok.*;
+
 import java.util.List;
 
 @Entity
 @Data
+@NoArgsConstructor
+@AllArgsConstructor
+@Table(name = "operators")
 public class Operators {
-
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;

@@ -14,14 +14,4 @@ public class DemoApplication {
         SpringApplication.run(DemoApplication.class, args);
     }
 
-    @Bean
-    CommandLineRunner initData(CoursesRepository coursesRepository) {
-        return args -> {
-            if (coursesRepository.count() == 0) { // чтобы не дублировать при каждом запуске
-                coursesRepository.save(new Courses(null, "Java Backend", "Learn Spring Boot, JPA and REST APIs", 40000));
-                coursesRepository.save(new Courses(null, "Python Data Science", "Learn Pandas, Numpy and Machine Learning", 50000));
-                coursesRepository.save(new Courses(null, "Frontend Development", "HTML, CSS, JavaScript, React", 45000));
-            }
-        };
-    }
 }
