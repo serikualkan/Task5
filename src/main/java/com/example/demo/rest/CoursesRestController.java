@@ -1,35 +1,41 @@
 package com.example.demo.rest;
 
-import com.example.demo.entity.Courses;
+import com.example.demo.dto.CourseDto;
 import com.example.demo.service.CourseService;
-import org.springframework.http.ResponseEntity;
+import lombok.RequiredArgsConstructor;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
 
 @RestController
 @RequestMapping("/api/courses")
+@RequiredArgsConstructor
 public class CoursesRestController {
 
-    private final CourseService courseService;
-
-    public CoursesRestController(CourseService courseService) {
-        this.courseService = courseService;
-    }
+    private final CourseService service;
 
     @GetMapping
-    public List<Courses> getAllCourses() {
-        return courseService.getAllCourses();
+    public List<CourseDto> getAll() {
+        return service.getAll();
+    }
+
+    @GetMapping("/{id}")
+    public CourseDto getById(@PathVariable Long id) {
+        return service.getById(id);
     }
 
     @PostMapping
-    public Courses addCourse(@RequestBody Courses course) {
-        return courseService.addCourse(course);
+    public CourseDto create(@RequestBody CourseDto dto) {
+        return service.create(dto);
+    }
+
+    @PutMapping("/{id}")
+    public CourseDto update(@PathVariable Long id, @RequestBody CourseDto dto) {
+        return service.update(id, dto);
     }
 
     @DeleteMapping("/{id}")
-    public ResponseEntity<String> deleteCourse(@PathVariable Long id) {
-        courseService.deleteCourse(id);
-        return ResponseEntity.ok("Course deleted successfully");
+    public void delete(@PathVariable Long id) {
+        service.delete(id);
     }
 }

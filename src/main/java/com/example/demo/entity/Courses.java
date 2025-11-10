@@ -15,5 +15,5 @@ public class Courses {
 
     private String name;
     private String description;
-    private int price;
+    private double price;
 }
